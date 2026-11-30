@@ -1,0 +1,10 @@
+.venv/
+reader/
+__pycache__/
+*.pyc
+*.pdf
+*.npy
+*.npz
+variables.json
+export/
+extractor-context/

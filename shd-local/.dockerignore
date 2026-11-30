@@ -1,0 +1,4 @@
+# Solo entra lo que la imagen usa.
+*
+!serve.py
+!requirements-imagen.txt
