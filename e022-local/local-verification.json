@@ -1,0 +1,25 @@
+{
+  "schema": "e022-sagemaker-local-verification/v1",
+  "checks": {
+    "real_local_pdf": {
+      "http": 200,
+      "parity_atol_1e_6": true
+    },
+    "synthetic_missing_pr": {
+      "http": 200,
+      "parity_atol_1e_6": true
+    },
+    "unscored_contract": {
+      "http": 422,
+      "score_present": false
+    },
+    "unknown_route": {
+      "http": 404
+    },
+    "payload_scoring_logs_empty": true
+  },
+  "image_id": "sha256:a75ab8b1c355f5f555d0f6f681484270f56ebf95e2df280e722733d1dcaf4cb1",
+  "archive_sha256": "a453f8cbcb580f8ff0e591ba90e872931a658d60e0fedb6184d4a619e9583f96",
+  "aws_tested": false,
+  "originals_unchanged": true
+}
