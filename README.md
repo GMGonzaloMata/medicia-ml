@@ -1,14 +1,27 @@
 # medicia-ml
 
-Código de inferencia de los modelos de MedicIA, separado del repositorio principal (`medicia`) porque la constitución del proyecto exige que el código Python y PyTorch de los modelos viva fuera de él. Hoy contiene un solo modelo: **EchoNext-Mini**.
+Código de inferencia de los modelos de MedicIA, separado del repositorio principal (`medicia`) porque la constitución del proyecto exige que el código Python y PyTorch de los modelos viva fuera de él. Hoy contiene cuatro modelos: **EchoNext-Mini** (este directorio raíz), **E022** (`e022-local/`), **SHD** (`shd-local/`) y **HVI** (`hvi-local/`).
 
 El repositorio principal solo referencia lo que se produce acá por versión exacta: la imagen de inferencia (ECR) y el artefacto del modelo (S3).
+
+## Modelos
+
+| Modelo | Carpeta | Qué estima | Entrada |
+|---|---|---|---|
+| EchoNext-Mini | raíz | 12 probabilidades de posibles hallazgos de cardiopatía estructural (incluidos FEVI ≤ 45 % y pared ≥ 13 mm) | `.npz` preprocesado (2500 × 12 a 250 Hz y 7 variables) |
+| E022 | `e022-local/` | Puntaje de investigación de posible FEVI ≤ 45 % | ECG en PDF |
+| SHD | `shd-local/` | Puntaje de investigación de cardiopatía estructural moderada o mayor | ECG en PDF |
+| HVI | `hvi-local/` | Puntaje de investigación de posible pared del ventrículo izquierdo ≥ 13 mm | ECG en PDF |
+
+E022, SHD y HVI devuelven un **puntaje sin calibrar**, no una probabilidad de tener la enfermedad ni un diagnóstico. Cada carpeta tiene su propio README con el contrato, el empaquetado y la imagen. Las tres corren en el servicio local o en SageMaker, y en la demo se invocan en SageMaker (guías `infra/DEPLOY-PDF-*.md` del repositorio `medicia`).
 
 ## Qué hace EchoNext-Mini
 
 Recibe un electrocardiograma de 12 derivaciones ya preprocesado (onda de 2500 × 12 a 250 Hz y 7 variables tabulares) y devuelve **12 probabilidades** de posibles hallazgos de cardiopatía estructural, en un orden fijo. El contrato completo está en `specs/005-echonext-mini-sagemaker/contracts/inference-api.md` del repositorio principal.
 
 ## Aviso importante
+
+Lo que sigue describe a EchoNext-Mini; los demás modelos declaran sus límites en el README de su carpeta.
 
 - Las probabilidades son un **indicador relativo de riesgo de un posible hallazgo**, de apoyo clínico. **Nunca son un diagnóstico**, no hay umbrales publicados y pueden no estar calibradas.
 - Es un modelo de investigación: se entrenó con adultos en un solo centro (NewYork-Presbyterian/Columbia), excluye ECG con marcapasos ventricular y de calidad pobre, tiene una sensibilidad reportada de 70,1 % y un AUROC externo reportado de 79,0 (MIMIC-IV).
